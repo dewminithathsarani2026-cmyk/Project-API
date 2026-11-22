@@ -7,10 +7,33 @@
 
 body{
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     background : linear-gradient(to right, #3E2522, #d3a376, #ffe062);
+}
+
+.header{
+    width: 90%;
+    text-align: center;
+    padding: 1.2rem 1rem;
+    margin: 1rem 0;
+    background-color: #3E2522;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.header h1{
+    color: #ffe062;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.header p{
+    color: #eeeeee;
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
 }
 
 .container{
