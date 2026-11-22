@@ -1,102 +1,195 @@
-const name=document.getElementById('name');
-const employeeCode=document.getElementById('employeeCode');
-const country=document.getElementById('country');
-const salary=document.getElementById('salary');
-const empployeelist=document.getElementById('empployeelist').querySelector('tbody');
-const form=document.querySelector('form');
+'use strict';
 
-let selectedRow=null;
+const STORAGE_KEY = 'employees';
 
-form.addEventListener('submit',(event)=>{
-    event.preventDefault();
-    onFormSubmit();
-});
+// --- DOM references (IDs match index.html) ---
+const form = document.getElementById('employeeForm');
+const nameInput = document.getElementById('name');
+const codeInput = document.getElementById('emp_code');
+const countryInput = document.getElementById('country');
+const salaryInput = document.getElementById('salary');
+const tableBody = document.querySelector('#employeeList tbody');
+const errorBox = document.getElementById('formError');
+const submitBtn = document.getElementById('submitBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+const formTitle = document.getElementById('formTitle');
+const searchInput = document.getElementById('search');
+const summary = document.getElementById('summary');
+const emptyMsg = document.getElementById('emptyMsg');
 
-const onFormSubmit=()=>{
-    if(!name.value.trim() || !employeeCode.value.trim() || !country.value.trim() || !salary.value.trim()){
-        alert('Please fill in all fields');
-        return;
+// --- State ---
+let employees = loadEmployees();
+let editingId = null;
+let sortKey = null;
+let sortAsc = true;
+
+// --- Storage ---
+function loadEmployees() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
     }
-
-    const formData=readFormData();
-
-    if(selectedRow===null){
-        insertNewRecord(formData);
-    }else{
-        updateRecord(formData);
-    }
-    resetForm();
-}; 
-
-const readFormData=()=>{
-    return {
-        name:name.value.trim(),
-        employeeCode:employeeCode.value.trim(),
-        country:country.value.trim(),
-        salary:salary.value.trim(),
-    };
-};
-
-const insertData = (data) => {
-    const rowRow = empployeelist.insertRow();
-
-    let cell1 = newRow.insertCell(0);
-    cell1.innerHTML = data.name;
-
-    let cell2 = newRow.insertCell(1);
-    cell2.innerHTML = data.employeeCode; 
-
-    let cell3 = newRow.insertCell(2);
-    cell3.innerHTML = data.country;
-
-    let cell4 = newRow.insertCell(3);
-    cell4.innerHTML = data.salary;
-
-    let cell5 = newRow.insertCell(4);
-
-    const editBtn = document.createElement('span');
-    editBtn.textContent = 'Edit';
-    editBtn.classList.add('edit');
-    editBtn.addEventListener('click', () => onEdit(rowRow));
-
-    const deleteBtn = document.createElement('span');
-    deleteBtn.textContent = 'Delete';
-    deleteBtn.classList.add('delete');
-    deleteBtn.addEventListener('click', () => onDelete(rowRow));
-
-    cell5.appendChild(editBtn);
-    cell5.appendChild(deleteBtn);
-};
-
-
-const resetForm=()=>{
-    name.value='';
-    employeeCode.value='';
-    country.value='';
-    salary.value='';
-    selectedRow=null;  
-};
-
-const onEdit=(td)=>{
-    selectedRow=td;
-    name.value=selectedRow.cells[0].textContent;
-    employeeCode.value=selectedRow.cells[1].textContent;
-    country.value=selectedRow.cells[2].textContent;
-    salary.value=selectedRow.cells[3].textContent;
-
-};
-
-const updateData=(formData)=>{
-    selectedRow.cells[0].textContent=formData.name;
-    selectedRow.cells[1].textContent=formData.employeeCode;
-    selectedRow.cells[2].textContent=formData.country;
-    selectedRow.cells[3].textContent=formData.salary;
-    selectedRow=null;   
 }
 
-const onDelete=(row)=>{
-    if(confirm('Are you sure you want to delete this record?')){
-        row.remove();
-        resetForm();
+function saveEmployees() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees));
+}
+
+// --- Form ---
+function readFormData() {
+    return {
+        name: nameInput.value.trim(),
+        empCode: codeInput.value.trim(),
+        country: countryInput.value.trim(),
+        salary: salaryInput.value.trim(),
+    };
+}
+
+function validate(data) {
+    if (!data.name || !data.empCode || !data.country || !data.salary) {
+        return 'Please fill in all fields.';
     }
-};
+    const salary = Number(data.salary);
+    if (!Number.isFinite(salary) || salary < 0) {
+        return 'Salary must be a valid positive number.';
+    }
+    const duplicate = employees.some(
+        (e) => e.empCode.toLowerCase() === data.empCode.toLowerCase() && e.id !== editingId
+    );
+    if (duplicate) {
+        return 'Employee code already exists.';
+    }
+    return '';
+}
+
+function showError(msg) {
+    errorBox.textContent = msg;
+}
+
+function resetForm() {
+    form.reset();
+    editingId = null;
+    submitBtn.value = 'Submit';
+    formTitle.textContent = 'Add Employee';
+    cancelBtn.hidden = true;
+    showError('');
+}
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = readFormData();
+    const error = validate(data);
+    if (error) {
+        showError(error);
+        return;
+    }
+    const record = { ...data, salary: Number(data.salary) };
+
+    if (editingId === null) {
+        employees.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...record });
+    } else {
+        employees = employees.map((e) => (e.id === editingId ? { ...e, ...record } : e));
+    }
+    saveEmployees();
+    resetForm();
+    render();
+});
+
+cancelBtn.addEventListener('click', resetForm);
+
+// --- Edit / Delete ---
+function onEdit(id) {
+    const emp = employees.find((e) => e.id === id);
+    if (!emp) return;
+    editingId = id;
+    nameInput.value = emp.name;
+    codeInput.value = emp.empCode;
+    countryInput.value = emp.country;
+    salaryInput.value = emp.salary;
+    submitBtn.value = 'Update';
+    formTitle.textContent = 'Edit Employee';
+    cancelBtn.hidden = false;
+    showError('');
+    nameInput.focus();
+}
+
+function onDelete(id) {
+    if (!confirm('Are you sure you want to delete this record?')) return;
+    employees = employees.filter((e) => e.id !== id);
+    saveEmployees();
+    if (editingId === id) resetForm();
+    render();
+}
+
+// --- Render ---
+function makeCell(text) {
+    const td = document.createElement('td');
+    td.textContent = text; // textContent prevents XSS
+    return td;
+}
+
+function getVisibleEmployees() {
+    const q = searchInput.value.trim().toLowerCase();
+    let list = employees.filter((e) =>
+        [e.name, e.empCode, e.country].some((v) => v.toLowerCase().includes(q))
+    );
+    if (sortKey) {
+        list = [...list].sort((a, b) => {
+            const x = a[sortKey];
+            const y = b[sortKey];
+            const cmp = typeof x === 'number' ? x - y : String(x).localeCompare(String(y));
+            return sortAsc ? cmp : -cmp;
+        });
+    }
+    return list;
+}
+
+function render() {
+    const list = getVisibleEmployees();
+    tableBody.replaceChildren();
+
+    list.forEach((emp) => {
+        const tr = document.createElement('tr');
+        tr.append(
+            makeCell(emp.name),
+            makeCell(emp.empCode),
+            makeCell(emp.country),
+            makeCell(emp.salary.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+        );
+
+        const actions = document.createElement('td');
+        const editBtn = document.createElement('span');
+        editBtn.textContent = 'Edit';
+        editBtn.className = 'edit';
+        editBtn.addEventListener('click', () => onEdit(emp.id));
+
+        const deleteBtn = document.createElement('span');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.className = 'delete';
+        deleteBtn.addEventListener('click', () => onDelete(emp.id));
+
+        actions.append(editBtn, deleteBtn);
+        tr.append(actions);
+        tableBody.append(tr);
+    });
+
+    const total = list.reduce((sum, e) => sum + e.salary, 0);
+    summary.textContent = `${list.length} employee(s) | Total salary: ${total.toLocaleString()}`;
+    emptyMsg.hidden = list.length > 0;
+}
+
+// --- Search & sort ---
+searchInput.addEventListener('input', render);
+
+document.querySelectorAll('th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        sortAsc = sortKey === key ? !sortAsc : true;
+        sortKey = key;
+        render();
+    });
+});
+
+render();

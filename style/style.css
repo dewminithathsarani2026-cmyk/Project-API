@@ -89,3 +89,88 @@ td{
 }
 
 
+
+h2{
+    color: #3E2522;
+    margin-bottom: 1rem;
+}
+
+.error{
+    color: #c0392b;
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-button{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.cancel{
+    background-color: #8c6e63;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cancel[hidden], [hidden]{
+    display: none;
+}
+
+.toolbar{
+    background-color: #eeeeee;
+    padding: 0.8rem 1rem;
+    border-radius: 1rem 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar span{
+    font-size: 0.85rem;
+    color: #3E2522;
+    font-weight: 600;
+}
+
+.col-2{
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+th[data-sort]{
+    cursor: pointer;
+    user-select: none;
+}
+
+td{
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 10px;
+}
+
+.edit, .delete{
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin: 0 6px;
+    text-decoration: underline;
+}
+
+.edit{ color: #1a5fb4; }
+.delete{ color: #c0392b; }
+
+.empty{
+    text-align: center;
+    color: #3E2522;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+@media (max-width: 800px){
+    body{ height: auto; min-height: 100vh; padding: 1rem 0; }
+    .container{ flex-direction: column; }
+    .col-1, .col-2{ width: 100%; }
+}
