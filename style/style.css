@@ -151,3 +151,47 @@ body.page-body {
 .btn-secondary:hover {
   background-color: #d1d5db;
 }
+
+/* Table Header Bar */
+.table-header-bar {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.employee-count {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Table Styles */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.employee-table thead {
+  background-color: #f9fafb;
+  color: #4b5563;
+}
+
+.employee-table th,
+.employee-table td {
+  padding: 12px;
+}
+
+.employee-table tbody tr {
+  border-top: 1px solid #e5e7eb;
+}
+
+.text-center {
+  text-align: center;
+}
