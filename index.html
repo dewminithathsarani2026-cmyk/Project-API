@@ -1,64 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Management CRUD App</title>
-    <link rel="stylesheet" href="style/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="style/style.css">
 </head>
-<body>
-    <header class="header">
-        <h1>Employee Management System</h1>
-         <p>Add, edit and manage your employees</p>
-    </header>
-    <div class="container">
-        <div class="col-1">
-            <h2 id="formTitle">Add Employee</h2>
-            <form id="employeeForm" autocomplete="off" novalidate>
-                <div>
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name">
-                </div>
-                <div>
-                    <label for="emp_code">Employee Code</label>
-                    <input type="text" id="emp_code" name="emp_code">
-                </div>
-                <div>
-                    <label for="country">Country</label>
-                    <input type="text" id="country" name="country">
-                </div>
-                <div>
-                    <label for="salary">Salary</label>
-                    <input type="number" id="salary" name="salary" min="0" step="0.01">
-                </div>
-                <p id="formError" class="error" role="alert"></p>
-                <div class="action-button">
-                    <input type="submit" id="submitBtn" value="Submit">
-                    <button type="button" id="cancelBtn" class="cancel" hidden>Cancel</button>
-                </div>
-            </form>
-        </div>
-        <div class="col-2">
-            <div class="toolbar">
-                <input type="search" id="search" placeholder="Search name, code, country...">
-                <span id="summary"></span>
-            </div>
-            <table class="list" id="employeeList">
-                <thead>
-                    <tr>
-                        <th data-sort="name">Full Name</th>
-                        <th data-sort="empCode">Employee Code</th>
-                        <th data-sort="country">Country</th>
-                        <th data-sort="salary">Salary</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-            <p id="emptyMsg" class="empty" hidden>No employees found.</p>
-        </div>
-    </div>
+<body class="page-body">
 
-    <script src="js/app.js"></script>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">Employee Management</h1>
+    </div>
+  </header>
+
+  
+  <script src="js/app.js"></script>
 </body>
 </html>

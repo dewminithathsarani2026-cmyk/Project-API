@@ -1,199 +1,49 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'segoe ui', Tahoma, Geneva, Verdana, sans-serif;
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-body{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background : linear-gradient(to right, #3E2522, #d3a376, #ffe062);
+body.page-body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.5;
 }
 
-.header{
-    width: 90%;
-    text-align: center;
-    padding: 1.2rem 1rem;
-    margin: 1rem 0;
-    background-color: #3E2522;
-    border-radius: 1rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+/* Layout Container */
+.container {
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-.header h1{
-    color: #ffe062;
-    font-size: 2rem;
-    letter-spacing: 1px;
+.main-content {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.header p{
-    color: #eeeeee;
-    font-size: 0.95rem;
-    margin-top: 0.3rem;
+/* Header */
+.site-header {
+  background-color: #2563eb;
+  color: #ffffff;
 }
 
-.container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 90%;
-    gap: 2rem;
+.site-header .container {
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
-.col-1{
-    background-color: #eeeeee;
-    width: 50%;
-    padding: 3rem 2rem;
-    border-radius: 2rem;
+.site-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
 }
 
-label{
-    font-size: 1rem;
-    font-weight: 700;
-    color: #8c6e63;
-}
-
-input{
-    background-color: rgb(255, 255, 255);
-    outline: none;
-    border: 2px solid #3e252247;
-    color: #3E2522;
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    box-sizing: border-box;
-    margin: 0.5rem 0;
-}
-
-input[type="submit"]{
-    background-color: #3E2522;
-    width: 50%;
-    display: block;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 18px;
-    color: #fff;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
-}
-
-input[type="submit"]:hover{
-    background-color: #3e2522bf;   
-}
-
-.col-2{
-    width: 50%; 
-}
-
-th{
-    background-color: #3E2522;
-    color: #ffe062;
-    padding: 15px;
-    border: none;
-}
-
-table{
-    border-collapse: collapse;
-    width: 100%;
-}
-
-td{
-    border-bottom: 1px solid black;
-    color: #3E2522;
-    font-size: 1.2rem;
-    text-align: center;
-    font-weight: 600;
-}
-
-
-
-h2{
-    color: #3E2522;
-    margin-bottom: 1rem;
-}
-
-.error{
-    color: #c0392b;
-    font-size: 0.9rem;
-    min-height: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.action-button{
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-}
-
-.cancel{
-    background-color: #8c6e63;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    padding: 12px 20px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.cancel[hidden], [hidden]{
-    display: none;
-}
-
-.toolbar{
-    background-color: #eeeeee;
-    padding: 0.8rem 1rem;
-    border-radius: 1rem 1rem 0 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.toolbar span{
-    font-size: 0.85rem;
-    color: #3E2522;
-    font-weight: 600;
-}
-
-.col-2{
-    max-height: 85vh;
-    overflow-y: auto;
-}
-
-th[data-sort]{
-    cursor: pointer;
-    user-select: none;
-}
-
-td{
-    background-color: rgba(255, 255, 255, 0.6);
-    padding: 10px;
-}
-
-.edit, .delete{
-    cursor: pointer;
-    font-size: 0.95rem;
-    margin: 0 6px;
-    text-decoration: underline;
-}
-
-.edit{ color: #1a5fb4; }
-.delete{ color: #c0392b; }
-
-.empty{
-    text-align: center;
-    color: #3E2522;
-    font-weight: 600;
-    padding: 1rem;
-}
-
-@media (max-width: 800px){
-    body{ height: auto; min-height: 100vh; padding: 1rem 0; }
-    .container{ flex-direction: column; }
-    .col-1, .col-2{ width: 100%; }
-}
