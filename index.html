@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Employee Management</title>
-  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-body">
 
@@ -85,13 +85,48 @@
             <input id="salary" type="number" min="0" required class="form-control">
           </div>
         </div>
-        
+
+        <div class="form-actions">
+          <button id="saveButton" type="submit" class="btn btn-primary">
+            Add Employee
+          </button>
+          <button id="cancelButton" type="button" class="btn btn-secondary">
+            Clear
+          </button>
+        </div>
       </form>
+    </section>
+
+    <!-- Employee Table -->
+    <section class="card table-section">
+      <div class="table-header-bar">
+        <h2 class="section-title no-margin">Employee List</h2>
+        <span id="employeeCount" class="employee-count">Total: 0</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="employee-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Type</th>
+              <th>Joined</th>
+              <th>Salary</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>
 
-  
   <script src="js/app.js"></script>
 </body>
 </html>
