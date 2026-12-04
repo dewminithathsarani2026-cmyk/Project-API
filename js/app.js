@@ -234,3 +234,18 @@ async function deleteEmployee(id) {
     alert("Could not delete the employee. " + error.message);
   }
 }
+
+
+function resetForm() {
+  form.reset();
+  employeeIdInput.value = "";
+  designationSelect.innerHTML = '<option value="">-- Select Department First --</option>';
+  formTitle.textContent = "Add Employee";
+  saveButton.textContent = "Add Employee";
+}
+
+cancelButton.addEventListener("click", resetForm);
+
+
+loadDepartments();
+loadEmployees();
