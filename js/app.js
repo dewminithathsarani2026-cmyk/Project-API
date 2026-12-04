@@ -137,3 +137,15 @@ async function loadEmployees() {
     alert("Could not load employees. " + error.message);
   }
 }
+
+tableBody.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  if (button.dataset.action === "edit") {
+    editEmployee(id);
+  } else if (button.dataset.action === "delete") {
+    deleteEmployee(id);
+  }
+});
