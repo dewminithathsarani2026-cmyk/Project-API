@@ -219,3 +219,18 @@ async function editEmployee(id) {
     alert("Could not load the employee. " + error.message);
   }
 }
+
+
+async function deleteEmployee(id) {
+  if (!confirm("Are you sure you want to delete this employee?")) {
+    return;
+  }
+
+  try {
+    await callApi(API_URL + "/DeleteEmployee?id=" + id, { method: "DELETE" });
+    alert("Employee deleted!");
+    loadEmployees();
+  } catch (error) {
+    alert("Could not delete the employee. " + error.message);
+  }
+}
