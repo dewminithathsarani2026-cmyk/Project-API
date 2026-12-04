@@ -98,3 +98,42 @@ async function loadDesignations(departmentId, selectedId) {
 departmentSelect.addEventListener("change", function () {
   loadDesignations(departmentSelect.value);
 });
+
+
+async function loadEmployees() {
+  try {
+    const employees = await callApi(API_URL + "/GetEmployees");
+
+    let html = "";
+    for (const emp of employees) {
+      html += `
+        <tr>
+          <td class="p-3">${emp.employeeId}</td>
+          <td class="p-3 font-medium">${escapeHtml(emp.fullName)}</td>
+          <td class="p-3">${escapeHtml(emp.email)}</td>
+          <td class="p-3">${escapeHtml(emp.phone)}</td>
+          <td class="p-3">${escapeHtml(emp.departmentName)}</td>
+          <td class="p-3">${escapeHtml(emp.designationName)}</td>
+          <td class="p-3">${escapeHtml(emp.employeeType)}</td>
+          <td class="p-3">${escapeHtml(onlyDate(emp.dateOfJoining))}</td>
+          <td class="p-3">Rs. ${escapeHtml(emp.salary)}</td>
+          <td class="p-3 text-center">
+            <button data-action="edit" data-id="${emp.employeeId}"
+              class="px-2 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded text-xs">Edit</button>
+            <button data-action="delete" data-id="${emp.employeeId}"
+              class="px-2 py-1 bg-red-500 hover:bg-red-600 text-white rounded text-xs">Delete</button>
+          </td>
+        </tr>
+      `;
+    }
+
+    if (employees.length === 0) {
+      html = '<tr><td colspan="10" class="p-6 text-center text-gray-500">No employees found.</td></tr>';
+    }
+
+    tableBody.innerHTML = html;
+    employeeCount.textContent = "Total: " + employees.length;
+  } catch (error) {
+    alert("Could not load employees. " + error.message);
+  }
+}
