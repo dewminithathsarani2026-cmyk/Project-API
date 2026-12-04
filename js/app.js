@@ -20,3 +20,81 @@ const employeeTypeInput = document.getElementById("employeeType");
 const dateInput = document.getElementById("dateOfJoining");
 const salaryInput = document.getElementById("salary");
  
+
+// Calls the API. Throws an error if the server says something went wrong.
+async function callApi(url, options) {
+  const response = await fetch(url, options);
+
+  if (!response.ok) {
+    throw new Error("Request failed (status " + response.status + ")");
+  }
+
+  const text = await response.text(); // some responses are empty
+  if (text === "") {
+    return null;
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+}
+
+// Makes text safe to put inside HTML
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// "2024-05-10T00:00:00" -> "2024-05-10"
+function onlyDate(value) {
+  return value ? value.split("T")[0] : "";
+}
+
+// ---------- Departments & Designations ----------
+
+async function loadDepartments() {
+  try {
+    const departments = await callApi(API_URL + "/GetDepartments");
+
+    let html = '<option value="">-- Select Department --</option>';
+    for (const dept of departments) {
+      html += `<option value="${dept.departmentId}">${escapeHtml(dept.departmentName)}</option>`;
+    }
+    departmentSelect.innerHTML = html;
+  } catch (error) {
+    alert("Could not load departments. " + error.message);
+  }
+}
+
+// selectedId is optional. We use it when editing an employee.
+async function loadDesignations(departmentId, selectedId) {
+  if (!departmentId) {
+    designationSelect.innerHTML = '<option value="">-- Select Department First --</option>';
+    return;
+  }
+
+  try {
+    const designations = await callApi(API_URL + "/GetDesignationsByDeptId?deptId=" + departmentId);
+
+    let html = '<option value="">-- Select Designation --</option>';
+    for (const item of designations) {
+      html += `<option value="${item.designationId}">${escapeHtml(item.designationName)}</option>`;
+    }
+    designationSelect.innerHTML = html;
+
+    if (selectedId) {
+      designationSelect.value = selectedId;
+    }
+  } catch (error) {
+    alert("Could not load designations. " + error.message);
+  }
+}
+
+// When the department changes, load its designations
+departmentSelect.addEventListener("change", function () {
+  loadDesignations(departmentSelect.value);
+});
