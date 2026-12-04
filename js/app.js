@@ -193,3 +193,29 @@ form.addEventListener("submit", async function (event) {
     alert("Could not save the employee. " + error.message);
   }
 });
+
+
+async function editEmployee(id) {
+  try {
+    const emp = await callApi(API_URL + "/" + id);
+
+    employeeIdInput.value = emp.employeeId;
+    fullNameInput.value = emp.fullName;
+    emailInput.value = emp.email;
+    phoneInput.value = emp.phone;
+    genderInput.value = emp.gender;
+    departmentSelect.value = emp.departmentId;
+    employeeTypeInput.value = emp.employeeType;
+    dateInput.value = onlyDate(emp.dateOfJoining);
+    salaryInput.value = emp.salary;
+
+    // Load the designations of this department, then select the right one
+    await loadDesignations(emp.departmentId, emp.designationId);
+
+    formTitle.textContent = "Edit Employee";
+    saveButton.textContent = "Update Employee";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (error) {
+    alert("Could not load the employee. " + error.message);
+  }
+}
