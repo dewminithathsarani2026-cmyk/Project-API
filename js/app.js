@@ -149,3 +149,47 @@ tableBody.addEventListener("click", function (event) {
     deleteEmployee(id);
   }
 });
+
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault(); // stop the page from reloading
+
+  const id = employeeIdInput.value;
+  const isEditing = id !== "";
+
+  const employee = {
+    employeeId: isEditing ? Number(id) : 0,
+    fullName: fullNameInput.value.trim(),
+    email: emailInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    gender: genderInput.value,
+    departmentId: Number(departmentSelect.value),
+    designationId: Number(designationSelect.value),
+    employeeType: employeeTypeInput.value,
+    dateOfJoining: dateInput.value + "T00:00:00",
+    salary: Number(salaryInput.value)
+  };
+
+  try {
+    if (isEditing) {
+      await callApi(API_URL + "/UpdateEmployee?id=" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(employee)
+      });
+      alert("Employee updated!");
+    } else {
+      await callApi(API_URL + "/CreateEmployee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(employee)
+      });
+      alert("Employee added!");
+    }
+
+    resetForm();
+    loadEmployees();
+  } catch (error) {
+    alert("Could not save the employee. " + error.message);
+  }
+});
