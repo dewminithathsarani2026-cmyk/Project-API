@@ -51,13 +51,15 @@
             </select>
           </div>
 
+          <!-- Departments are loaded from the API (see app.js) -->
           <div class="form-group">
             <label class="form-label" for="departmentId">Department</label>
             <select id="departmentId" required class="form-control">
-              <option value="">-- Select Department --</option>
+              <option value="">-- Loading... --</option>
             </select>
           </div>
 
+          <!-- Designations are loaded from the API after choosing a department -->
           <div class="form-group">
             <label class="form-label" for="designationId">Designation</label>
             <select id="designationId" required class="form-control">

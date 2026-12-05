@@ -195,3 +195,48 @@ body.page-body {
 .text-center {
   text-align: center;
 }
+
+/* ---------- Added: table cell + button styles (replaces the old Tailwind-style classes) ---------- */
+.font-medium {
+  font-weight: 500;
+}
+
+.empty-row {
+  padding: 24px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+}
+
+.btn-edit:hover {
+  background-color: #d97706;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
